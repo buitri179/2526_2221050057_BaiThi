@@ -41,6 +41,48 @@ namespace _2526_2221050057_BaiThi.Migrations
 
                     b.ToTable("NhaCungCaps");
                 });
+
+            modelBuilder.Entity("BaiThi.Models.SanPham", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("MaNCC")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MaSanPham")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TenSanPham")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MaNCC");
+
+                    b.ToTable("SanPhams");
+                });
+
+            modelBuilder.Entity("BaiThi.Models.SanPham", b =>
+                {
+                    b.HasOne("BaiThi.Models.NhaCungCap", "NhaCungCap")
+                        .WithMany("SanPhams")
+                        .HasForeignKey("MaNCC")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("NhaCungCap");
+                });
+
+            modelBuilder.Entity("BaiThi.Models.NhaCungCap", b =>
+                {
+                    b.Navigation("SanPhams");
+                });
 #pragma warning restore 612, 618
         }
     }
