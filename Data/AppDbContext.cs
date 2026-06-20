@@ -8,5 +8,6 @@ namespace BaiThi.Data
             : base(options)
         {
         }
+        public DbSet<BaiThi.Models.NhaCungCap> NhaCungCaps { get; set; }
     }
 }
